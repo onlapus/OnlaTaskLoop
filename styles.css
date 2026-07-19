@@ -1,0 +1,250 @@
+*, *::before, *::after {
+    box-sizing: border-box; /* Fixes the Box Model math bug */
+    margin: 0;              /* Kills the default ghost margins */
+    padding: 0;             /* Kills default padding */
+}
+
+:root {
+    /* ===== Base colors ===== */
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --surface-2: #eef0f3;
+
+    --border: #e5e7eb;
+    --green_border: #21c55d;
+
+    /* ===== Text ===== */
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+
+    /* ===== Accent (primary action) ===== */
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-soft: #dbeafe;
+
+    /* ===== Status colors ===== */
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+
+    /* ===== UI behavior colors ===== */
+    --hover: #f3f4f6;
+    --active: #e5e7eb;
+
+    /* ===== Borders & radius ===== */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    /* ===== Shadows (very subtle, not cartoonish) ===== */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+
+    /* ===== Spacing system ===== */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+
+    /* ===== Typography ===== */
+    --font-main: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+    --font-size-sm: 12px;
+    --font-size-md: 14px;
+    --font-size-lg: 16px;
+    --font-size-xl: 20px;
+}
+
+header {
+    position: fixed;
+    left: 0;
+    top: 0;
+    font-family: var(--font-main);
+    font-size: var(--font-size-md);
+    width: 100%;
+    height: 8vh;
+    background-color: var(--primary);
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-sizing: border-box;
+    padding: 0 1rem;
+}
+
+#extra_info {
+    margin-left: auto;
+    color: white;
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0.2rem;
+}
+
+h1 {
+    color: white;
+    margin: 0;
+}
+
+body {
+    background-color: var(--bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-main);
+}
+
+main {
+    top: 10vh;
+    width: 80vw;
+    height: 80vh;
+    position: relative;
+    background-color: var(--surface);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0;
+    overflow: hidden;
+}
+
+#task_section {
+    position: relative;
+    max-height: 85%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    
+    padding: 15px 10px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+    flex-shrink: 0;
+}
+
+button {
+    border: none;
+    outline: none;
+    background: none;
+    padding: 0;
+    margin: 1%;
+    font: inherit;
+    cursor: pointer;
+}
+
+#add-btn {
+    position: relative;
+    width: 80%;
+    height: 5%;
+    background-color: var(--success);
+    transition-duration: 300ms;
+    transition-timing-function: ease;
+    border-radius: var(--radius-md);
+    border-color: var(--green_border);
+}
+
+button:hover {
+    transform: scale(1.02);
+    filter: brightness(1.1);
+}
+
+button:active {
+    filter: brightness(0.9);
+}
+
+
+#filter_section {
+    background-color: var(--surface-2);
+    width: 100%;
+    height: 10%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+
+    overflow: hidden;
+}
+
+.filter_button {
+    flex: 1; 
+    transition-duration: 100ms;
+    color: var(--text-secondary);
+}
+
+.filter_button:hover {
+    transform: scale(1);
+    filter: brightness(1);
+    font-size: larger;
+    color: var(--text-primary);
+}
+
+.filter_button + .filter_button {
+    border-left: 2px solid #111827;
+}
+
+.filter_button.active {
+    font-size: larger;
+    color: var(--primary);
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin: 1%;
+    background-color: var(--surface-2);
+    border-radius: var(--radius-lg);
+    padding: 10px 20px;
+    transition-duration: 300ms;
+}
+
+.task:hover {
+    background-color: var(--primary-soft);
+}
+
+.task input {
+    position: relative;
+    left: 5%;
+    min-width: 10%;
+    max-width: 70%;
+    background-color: transparent;
+    font-size: var(--font-size-lg);
+    border: none;
+}
+
+.task input:focus {
+    border: none;
+}
+
+.task div {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task div hr {
+    height: 4rem;
+
+    color: var(--border);
+}
+
+
+
+.delete-btn {
+    background-color: var(--danger);
+    border-radius: var(--radius-md);
+    padding: 6px 10px;
+    
+    color: white;
+    border: none;
+    transition-duration: 300ms;
+}
+

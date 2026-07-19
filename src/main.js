@@ -1,0 +1,105 @@
+let tasksArray = []
+
+// task-related buttons
+const task_section = document.querySelector("#task_section");
+const add_button = document.querySelector("#add-btn");
+
+// filtering buttons
+const all_filter_button = document.querySelector("#all_filter_button")
+const active_filter_button = document.querySelector("#active_filter_button")
+const completed_filter_button = document.querySelector("#completed_filter_button")
+
+let current_aplied_filter_button = all_filter_button
+
+document.addEventListener('DOMContentLoaded', (evnet) => {
+    if (task_section) {
+        task_section.innerHTML = "";
+    }
+    
+    renderCounters()
+    load_tasks()
+    renderTasks(filterAccordingly())
+    
+});
+
+document.addEventListener("change", (event) => {
+    // Change task's name 
+    if (event.target.classList.contains("task-title-field")) {
+        const input_field = event.target;
+        const id = event.target.closest(".task").dataset.taskId;
+
+        const originalIndex = tasksArray.findIndex(task => task.id === id);
+        const task = tasksArray.find(t => t.id === id);
+        const task_compeletion_status = task ? task.isCompleted : false
+
+        deleteTask(id);
+        addNewTaskToArray(input_field.value, task_compeletion_status, originalIndex);
+        
+        renderTasks(filterAccordingly());
+    }
+    
+    // Change task's status
+    if (event.target.classList.contains("task-checkbox")) {
+        const theNewState = event.target.checked;
+        const taskElement = event.target.closest(".task");
+        const taskTitle = taskElement.querySelector('.task-title-field').value;
+        const id = taskElement.dataset.taskId;
+        
+        const originalIndex = tasksArray.findIndex(task => task.id === id);
+        
+        deleteTask(id);
+        addNewTaskToArray(taskTitle, theNewState, originalIndex);
+        
+        renderTasks(filterAccordingly());
+    }
+});
+
+
+add_button.addEventListener("click", () => {
+    addTask();
+});
+
+document.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+        addTask();
+    }
+});
+
+document.addEventListener("click", (event) => {
+    // delete button
+    if (event.target.classList.contains("delete-btn")) {
+        const id = event.target.closest(".task").dataset.taskId;
+
+        deleteTask(id)
+        renderTasks(filterAccordingly())
+    }
+    // filter buttons styles
+    if (event.target.classList.contains("filter_button")) {
+        current_aplied_filter_button.classList.remove("active")
+        event.target.classList.add("active")
+        current_aplied_filter_button = event.target
+    }
+});
+
+// filtering buttons
+all_filter_button.addEventListener('click', () => {
+    if (current_applied_filter !== FilterStatus.ALL){
+        current_applied_filter = FilterStatus.ALL
+        renderTasks(filterAccordingly())
+    }
+});
+
+active_filter_button.addEventListener('click', () => {
+    if (current_applied_filter !== FilterStatus.ACTIVE){
+        current_applied_filter = FilterStatus.ACTIVE
+        renderTasks(filterAccordingly())
+    }
+});
+
+completed_filter_button.addEventListener('click', () => {
+    if (current_applied_filter !== FilterStatus.COMPLETED){
+        current_applied_filter = FilterStatus.COMPLETED
+        renderTasks(filterAccordingly())
+    }
+});
+

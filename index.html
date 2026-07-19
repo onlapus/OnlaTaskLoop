@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>OnlaTaskLoop</title>
+</head>
+<body>
+    <header>
+        <h1>OnlaTaskLoop</h1>
+        <section id = "extra_info">
+            <span id="total_tasks">total tasks: -1</span>
+            <span id="completed_tasks">completed tasks: -1</span>
+        </section>
+    </header>
+    <main>
+        <section id="filter_section">
+            <button class="filter_button active" id="all_filter_button">All</button>
+            <button class="filter_button" id="active_filter_button">Active</button>
+            <button class="filter_button" id="completed_filter_button">Completed</button>
+        </section>
+
+        <section id="task_section"></section>
+        <button id="add-btn">
+            +       
+        </button>
+    </main>
+    <script src="src/utils.js"></script>     
+    <script src="src/render.js"></script>     
+    <script src="src/manage_tasks.js"></script>     
+    <script src="src/filter.js"></script>     
+    <script src="src/main.js"></script>     
+</body>
+</html>
