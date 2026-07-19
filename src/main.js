@@ -2,7 +2,7 @@ let tasksArray = []
 
 // task-related buttons
 const task_section = document.querySelector("#task_section");
-const add_button = document.querySelector("#add-btn");
+const add_button = document.querySelector("#add_btn");
 
 // filtering buttons
 const all_filter_button = document.querySelector("#all_filter_button")
