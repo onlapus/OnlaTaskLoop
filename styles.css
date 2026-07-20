@@ -203,6 +203,16 @@ button:active {
     border-radius: var(--radius-lg);
     padding: 10px 20px;
     transition-duration: 300ms;
+    cursor: grab;
+}
+
+.task:active {
+    cursor: grabbing;
+}
+
+.task.dragging {
+    opacity: 0.5;
+    border: 2px dashed var(--primary);
 }
 
 .task:hover {

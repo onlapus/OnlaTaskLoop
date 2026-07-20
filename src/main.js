@@ -86,7 +86,42 @@ document.addEventListener("click", (event) => {
     }
 });
 
+// task dragging handling
+let draggedTaskId = null;
 
+task_section.addEventListener('dragstart', (event) => {
+    const taskElement = event.target.closest('.task');
+    if (taskElement) {
+        draggedTaskId = taskElement.dataset.taskId;
+        event.target.classList.add('dragging');
+    }
+});
+
+task_section.addEventListener('dragend', (event) => {
+    const taskElement = event.target.closest('.task');
+    if (taskElement) {
+        taskElement.classList.remove('dragging')
+    }
+    draggedTaskId = null
+});
+
+task_section.addEventListener('dragover', (event) => {
+    event.preventDefault();
+});
+
+task_section,addEventListener('drop', (event) => {
+    event.preventDefault();
+    const targetTaskElement = event.target.closest('.task');
+
+    if (targetTaskElement && draggedTaskId) {
+        const targetTaskId = targetTaskElement.dataset.taskId;
+
+        if (draggedTaskId !== targetTaskId) {
+            reorderTasks(draggedTaskId, targetTaskId);
+            renderTasks(filterAccordingly());
+        }
+    }
+});
 
 // filtering buttons
 all_filter_button.addEventListener('click', () => {

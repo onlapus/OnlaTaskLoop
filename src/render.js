@@ -9,7 +9,7 @@ function renderTask(id, title, isCompleted) {
     
     
     return `
-<div class="task" data-task-id="${id}">
+<div class="task" data-task-id="${id}" draggable="true">
     <input class="task-title-field" value="${title}"></input>
     <div>
         <input class="task-checkbox" type="checkbox" ${isCompleted ? "checked" : ""}>

@@ -19,5 +19,16 @@ function deleteTask(id) {
     if (!isUUID(id)) {throw TypeError("id should be a UUID.")}
 
     tasksArray = tasksArray.filter(task => task.id !== id)
+}
 
+function reorderTasks(draggedId, targetId) {
+    const draggedIndex = tasksArray.findIndex(t => t.id === draggedId)
+    const targetIndex = tasksArray.findIndex(t => t.id === targetId)
+
+    if (draggedIndex === -1 || targetIndex === -1) return;
+
+    const draggedTask = tasksArray.splice(draggedIndex, 1)[0]
+
+    tasksArray.splice(targetIndex, 0, draggedTask)
+    
 }
