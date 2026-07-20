@@ -61,6 +61,11 @@ add_button.addEventListener("click", () => {
 
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
+        if (event.target.classList.contains('task-title-field')) {
+
+            event.target.blur(); 
+            return; 
+        }
         addTask();
     }
 });
@@ -80,6 +85,8 @@ document.addEventListener("click", (event) => {
         current_aplied_filter_button = event.target
     }
 });
+
+
 
 // filtering buttons
 all_filter_button.addEventListener('click', () => {
